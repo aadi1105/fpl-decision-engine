@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+!web/.env.example
+*.pem
+*.key
+
+# Local Databases, Journals & Backups
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+backups/
+demo_data/
+
+# Offline Datasets, Experimental Models, Archives & Scratch
+data/raw/
+data/ml/
+evaluation_outputs/
+shadow_archives/
+scratch/
+prompts/
+docs/prompts/
+backend/ml/models/*.pkl
+models/*.pkl
+
+# Node, Vite Build Outputs & Test Artefacts
+node_modules/
+web/node_modules/
+web/dist/
+web/playwright-report/
+web/test-results/
+*.log
+
+# Editor & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

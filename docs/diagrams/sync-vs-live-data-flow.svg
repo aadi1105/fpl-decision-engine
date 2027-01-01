@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 780" width="1420" height="780" role="img" aria-label="Data Flow — Manual Sync Write Path vs Automatic Zero-Write Live Path">
+  <defs>
+    <style>
+      .f-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 700; }
+      .f-sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 500; }
+      .f-body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 400; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1420" height="780" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="32" y="38" class="f-title" font-size="20" fill="#0F172A">Data Flow — Manual Sync Write Path vs Automatic Zero-Write Live Path</text>
+  <text x="32" y="58" class="f-sub" font-size="12.5" fill="#475569">Strict architectural separation between user-triggered SQLite persistence and automatic in-memory matchday polling (P1–P3)</text>
+  <line x1="32" y1="70" x2="1388" y2="70" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="24" y="86" width="1372" height="268" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+  <text x="38" y="108" class="f-title" font-size="12.5" fill="#14532D">A. MANUAL WRITE PATH — Persists Season Metadata, Finalized Actuals &amp; Forecast Snapshots to SQLite</text>
+  <text x="38" y="124" class="f-body" font-size="11" fill="#166534">Triggered exclusively by user clicking &#x27;Sync FPL&#x27; (POST /api/v1/season/sync); serialized via _SEASON_SYNC_LOCK</text>
+  <rect x="24" y="428" width="1372" height="294" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="38" y="450" class="f-title" font-size="12.5" fill="#1E3A8A">B. AUTOMATIC ZERO-WRITE LIVE PATH — In-Memory Single-Flight Matchday Refresh &amp; Provisional Bonus/BPS Enrichment</text>
+  <text x="38" y="466" class="f-body" font-size="11" fill="#1E40AF">Adaptive cadence: Active (50s TTL / 60s poll) -&gt; Provisional (150s) -&gt; Heartbeat (600s) -&gt; Sleep until KO-2m -&gt; Stop on ALL_FINISHED</text>
+  <rect x="46" y="152" width="206" height="174" rx="10" fill="#1E3A5F" stroke="#0F2942" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="58" y="164" width="58" height="16" rx="4" fill="#2B5180"/>
+  <text x="87.0" y="175.2" text-anchor="middle" class="f-mono" font-size="9" fill="#E2E8F0">TRIGGER</text>
+  <text x="58" y="196" class="f-title" font-size="13" fill="#FFFFFF">User Clicks Sync FPL</text>
+  <text x="58" y="211.5" class="f-mono" font-size="9.8" fill="#CBD5E1">POST /api/v1/season/sync</text>
+  <text x="58" y="227.0" class="f-body" font-size="11" fill="#CBD5E1">Explicit manual trigger</text>
+  <text x="58" y="241.5" class="f-body" font-size="11" fill="#CBD5E1">Never invoked by live poller</text>
+  <text x="58" y="256.0" class="f-body" font-size="11" fill="#CBD5E1">Invalidates React Query</text>
+  <text x="58" y="270.5" class="f-body" font-size="11" fill="#CBD5E1">caches on completion</text>
+  <rect x="316" y="152" width="224" height="174" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <path d="M 316 160 Q 316 152 324 152 L 532 152 Q 540 152 540 160 L 540 156.5 L 316 156.5 Z" fill="#0F766E"/>
+  <rect x="328" y="164" width="71" height="16" rx="4" fill="#CCFBF1"/>
+  <text x="363.4" y="175.2" text-anchor="middle" class="f-mono" font-size="9" fill="#0F766E">INGESTION</text>
+  <text x="328" y="196" class="f-title" font-size="13" fill="#0F172A">SeasonStateManager</text>
+  <text x="328" y="211.5" class="f-mono" font-size="9.8" fill="#475569">season_state.py</text>
+  <text x="328" y="227.0" class="f-body" font-size="11" fill="#475569">Single-flight RLock</text>
+  <text x="328" y="241.5" class="f-body" font-size="11" fill="#475569">Fetches /bootstrap-static/,</text>
+  <text x="328" y="256.0" class="f-body" font-size="11" fill="#475569">/fixtures/, /entry/{id}/...</text>
+  <text x="328" y="270.5" class="f-body" font-size="11" fill="#475569">Updates SystemSyncState</text>
+  <rect x="604" y="152" width="240" height="174" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="616" y="164" width="58" height="16" rx="4" fill="#D1FAE5"/>
+  <text x="645.0" y="175.2" text-anchor="middle" class="f-mono" font-size="9" fill="#047857">COMPUTE</text>
+  <text x="616" y="196" class="f-title" font-size="13" fill="#064E3B">Actuals &amp; Projections</text>
+  <text x="616" y="211.5" class="f-mono" font-size="9.8" fill="#065F46">actuals_ingestion + engine.py</text>
+  <text x="616" y="227.0" class="f-body" font-size="11" fill="#065F46">Ingests ONLY finished &amp;</text>
+  <text x="616" y="241.5" class="f-body" font-size="11" fill="#065F46">data_checked GWs to actuals</text>
+  <text x="616" y="256.0" class="f-body" font-size="11" fill="#065F46">Recalculates team ratings</text>
+  <text x="616" y="270.5" class="f-body" font-size="11" fill="#065F46">Runs Wave 2/W3-A projections</text>
+  <rect x="908" y="152" width="220" height="174" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <path d="M 908 160 Q 908 152 916 152 L 1120 152 Q 1128 152 1128 160 L 1128 156.5 L 908 156.5 Z" fill="#0F766E"/>
+  <rect x="920" y="164" width="71" height="16" rx="4" fill="#CCFBF1"/>
+  <text x="955.4" y="175.2" text-anchor="middle" class="f-mono" font-size="9" fill="#0F766E">RECONCILE</text>
+  <text x="920" y="196" class="f-title" font-size="13" fill="#0F172A">Official Squad &amp; P1 Recon</text>
+  <text x="920" y="211.5" class="f-mono" font-size="9.8" fill="#475569">user_squad.py</text>
+  <text x="920" y="227.0" class="f-body" font-size="11" fill="#475569">Saves official GW snapshot</text>
+  <text x="920" y="241.5" class="f-body" font-size="11" fill="#475569">Reconciles verified prior-GW</text>
+  <text x="920" y="256.0" class="f-body" font-size="11" fill="#475569">draft transfers &amp; FT count</text>
+  <text x="920" y="270.5" class="f-body" font-size="11" fill="#475569">Never overwrites local draft</text>
+  <rect x="1192" y="152" width="184" height="174" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="1204" y="164" width="71" height="16" rx="4" fill="#E2E8F0"/>
+  <text x="1239.3" y="175.2" text-anchor="middle" class="f-mono" font-size="9" fill="#334155">WRITES DB</text>
+  <text x="1204" y="196" class="f-title" font-size="13" fill="#0F172A">SQLite DB (WAL)</text>
+  <text x="1204" y="211.5" class="f-mono" font-size="9.8" fill="#334155">fpl_engine.db</text>
+  <text x="1204" y="227.0" class="f-body" font-size="11" fill="#334155">players, fixtures, GWs</text>
+  <text x="1204" y="241.5" class="f-body" font-size="11" fill="#334155">player_fixture_actuals</text>
+  <text x="1204" y="256.0" class="f-body" font-size="11" fill="#334155">immutable prediction_runs</text>
+  <text x="1204" y="270.5" class="f-body" font-size="11" fill="#334155">gameweek_team_snapshots</text>
+  <rect x="24" y="370" width="1372" height="42" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="6,4" filter="url(#cardShadow)"/>
+  <text x="36" y="396" class="f-title" font-size="13" fill="#7F1D1D">ARCHITECTURAL BOUNDARY: Live Matchday Polling Is Strictly Read-Only — ZERO SQLite Writes, ZERO Actuals Ingestion, ZERO Projection Regeneration</text>
+  <rect x="46" y="492" width="206" height="184" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <path d="M 46 500 Q 46 492 54 492 L 244 492 Q 252 492 252 500 L 252 496.5 L 46 496.5 Z" fill="#0F766E"/>
+  <rect x="58" y="504" width="77" height="16" rx="4" fill="#CCFBF1"/>
+  <text x="96.5" y="515.2" text-anchor="middle" class="f-mono" font-size="9" fill="#0F766E">POLLING UI</text>
+  <text x="58" y="536" class="f-title" font-size="13" fill="#0F172A">React My Team Polling</text>
+  <text x="58" y="551.5" class="f-mono" font-size="9.8" fill="#475569">useMyTeamQueries.ts</text>
+  <text x="58" y="567.0" class="f-body" font-size="11" fill="#475569">Polls GET /user-squad/gw/{gw}</text>
+  <text x="58" y="581.5" class="f-body" font-size="11" fill="#475569">&amp; GET /fpl/live/{gw}</text>
+  <text x="58" y="596.0" class="f-body" font-size="11" fill="#475569">Follows recommended_poll_s</text>
+  <text x="58" y="610.5" class="f-body" font-size="11" fill="#475569">Pauses when browser tab</text>
+  <text x="58" y="625.0" class="f-body" font-size="11" fill="#475569">is hidden</text>
+  <rect x="316" y="492" width="232" height="184" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="328" y="504" width="71" height="16" rx="4" fill="#EDE9FE"/>
+  <text x="363.4" y="515.2" text-anchor="middle" class="f-mono" font-size="9" fill="#6D28D9">IN-MEMORY</text>
+  <text x="328" y="536" class="f-title" font-size="13" fill="#3B0764">LiveMatchdayRefresher</text>
+  <text x="328" y="551.5" class="f-mono" font-size="9.8" fill="#5B21B6">live_matchday_refresher.py</text>
+  <text x="328" y="567.0" class="f-body" font-size="11" fill="#5B21B6">Per-GW single-flight lock</text>
+  <text x="328" y="581.5" class="f-body" font-size="11" fill="#5B21B6">Coalesces concurrent GETs</text>
+  <text x="328" y="596.0" class="f-body" font-size="11" fill="#5B21B6">Adaptive TTL from fixtures</text>
+  <text x="328" y="610.5" class="f-body" font-size="11" fill="#5B21B6">HTTP 429 Retry-After backoff</text>
+  <text x="328" y="625.0" class="f-body" font-size="11" fill="#5B21B6">Stale-cache fallback on error</text>
+  <rect x="612" y="492" width="212" height="184" rx="10" fill="#475569" stroke="#334155" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="624" y="504" width="58" height="16" rx="4" fill="#64748B"/>
+  <text x="653.0" y="515.2" text-anchor="middle" class="f-mono" font-size="9" fill="#F8FAFC">FPL API</text>
+  <text x="624" y="536" class="f-title" font-size="13" fill="#FFFFFF">Official FPL Live Feeds</text>
+  <text x="624" y="551.5" class="f-mono" font-size="9.8" fill="#E2E8F0">Read-Only HTTPS GET</text>
+  <text x="624" y="567.0" class="f-body" font-size="11" fill="#E2E8F0">Fetched together as 1 unit:</text>
+  <text x="624" y="581.5" class="f-body" font-size="11" fill="#E2E8F0">1) /event/{gw}/live/</text>
+  <text x="624" y="596.0" class="f-body" font-size="11" fill="#E2E8F0">2) /fixtures/?event={gw}</text>
+  <text x="624" y="610.5" class="f-body" font-size="11" fill="#E2E8F0">Never persisted to SQLite</text>
+  <rect x="888" y="492" width="224" height="184" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="900" y="504" width="71" height="16" rx="4" fill="#D1FAE5"/>
+  <text x="935.4" y="515.2" text-anchor="middle" class="f-mono" font-size="9" fill="#047857">P3 ENRICH</text>
+  <text x="900" y="536" class="f-title" font-size="13" fill="#064E3B">P3 Provisional Bonus / BPS</text>
+  <text x="900" y="551.5" class="f-mono" font-size="9.8" fill="#065F46">enrich_live_elements_...</text>
+  <text x="900" y="567.0" class="f-body" font-size="11" fill="#065F46">5 fixture states incl. PROV</text>
+  <text x="900" y="581.5" class="f-body" font-size="11" fill="#065F46">DGW-safe per-fixture BPS</text>
+  <text x="900" y="596.0" class="f-body" font-size="11" fill="#065F46">Official tie-breaking (3/2/1)</text>
+  <text x="900" y="610.5" class="f-body" font-size="11" fill="#065F46">Never alters total_points</text>
+  <text x="900" y="625.0" class="f-body" font-size="11" fill="#065F46">(zero double-counting)</text>
+  <rect x="1176" y="492" width="200" height="184" rx="10" fill="#065F46" stroke="#047857" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="1188" y="504" width="83" height="16" rx="4" fill="#047857"/>
+  <text x="1229.7" y="515.2" text-anchor="middle" class="f-mono" font-size="9" fill="#ECFDF5">ZERO WRITES</text>
+  <text x="1188" y="536" class="f-title" font-size="13" fill="#FFFFFF">Overlay &amp; React Display</text>
+  <text x="1188" y="551.5" class="f-mono" font-size="9.8" fill="#D1FAE5">FPLHistoryService -&gt; UI</text>
+  <text x="1188" y="567.0" class="f-body" font-size="11" fill="#D1FAE5">Reads DB picks (read-only)</text>
+  <text x="1188" y="581.5" class="f-body" font-size="11" fill="#D1FAE5">Overlays live pts &amp; status</text>
+  <text x="1188" y="596.0" class="f-body" font-size="11" fill="#D1FAE5">Pending vs 0-pt vs Prov</text>
+  <text x="1188" y="610.5" class="f-body" font-size="11" fill="#D1FAE5">Updates score &amp; timestamp</text>
+  <path d="M 252 239 L 316 239" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <rect x="257.4" y="213.0" width="53" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="284" y="225.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Trigger</text>
+  <path d="M 540 239 L 604 239" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <rect x="548.3" y="213.0" width="47" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="572" y="225.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Ingest</text>
+  <path d="M 844 239 L 908 239" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <rect x="849.4" y="213.0" width="53" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="876" y="225.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Archive</text>
+  <path d="M 1128 239 L 1192 239" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <rect x="1136.3" y="213.0" width="47" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="1160" y="225.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Commit</text>
+  <path d="M 252 584 L 316 584" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="260.3" y="544.0" width="47" height="32" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="284" y="556.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">GET</text>
+  <text x="284" y="570.0" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">(due?)</text>
+  <path d="M 548 584 L 612 584" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="553.4" y="557.0" width="53" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="580" y="569.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">1 fetch</text>
+  <path d="M 824 584 L 888 584" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="826.4" y="544.0" width="59" height="32" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="856" y="556.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Live +</text>
+  <text x="856" y="570.0" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">fixtures</text>
+  <path d="M 1112 584 L 1176 584" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <rect x="1123.2" y="557.0" width="42" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="1144" y="569.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Cache</text>
+  <path d="M 1276 676 L 1276 704 L 149 704 L 149 676" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-blue)"/>
+  <rect x="611.6" y="695.0" width="201" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="712" y="707.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">JSON response + adaptive cadence</text>
+  <line x1="32" y1="736" x2="1388" y2="736" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="32" y="756" class="f-mono" font-size="10.5" fill="#475569">LEGEND:</text>
+  <rect x="98" y="746" width="16" height="12" rx="3" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <text x="120" y="756" class="f-body" font-size="11" fill="#334155">Manual DB Write Path</text>
+  <rect x="260" y="746" width="16" height="12" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="282" y="756" class="f-body" font-size="11" fill="#334155">Automatic Zero-Write Live Path</text>
+  <rect x="485" y="746" width="16" height="12" rx="3" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="507" y="756" class="f-body" font-size="11" fill="#334155">In-Memory Single-Flight Cache</text>
+  <rect x="703" y="746" width="16" height="12" rx="3" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="725" y="756" class="f-body" font-size="11" fill="#334155">SQLite Database</text>
+  <rect x="833" y="746" width="16" height="12" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="855" y="756" class="f-body" font-size="11" fill="#334155">Strict Isolation Boundary</text>
+</svg>

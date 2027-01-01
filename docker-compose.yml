@@ -1,0 +1,29 @@
+services:
+  backend:
+    build: .
+    container_name: fpl_backend
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # SQLite database path inside the persistent Docker volume (/app/data).
+      # Override via DOCKER_DATABASE_URL if a custom container DB path is desired.
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-sqlite:////app/data/fpl_engine.db}
+      # Optional FPL Manager Entry ID (must be set explicitly; never defaults to a personal ID)
+      FPL_ENTRY_ID: ${FPL_ENTRY_ID:-}
+      FPL_API_BASE_URL: ${FPL_API_BASE_URL:-https://fantasy.premierleague.com/api}
+      ENABLE_OFFLINE_PRICE_FALLBACK: ${ENABLE_OFFLINE_PRICE_FALLBACK:-false}
+    volumes:
+      - fpl_sqlite_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  fpl_sqlite_data:

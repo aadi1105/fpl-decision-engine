@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 840" width="1360" height="840" role="img" aria-label="C4 Level 3 — Optimisation &amp; Decision Components">
+  <defs>
+    <style>
+      .f-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 700; }
+      .f-sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 500; }
+      .f-body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 400; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1360" height="840" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="32" y="38" class="f-title" font-size="20" fill="#0F172A">C4 Level 3 — Optimisation &amp; Decision Components</text>
+  <text x="32" y="58" class="f-sub" font-size="12.5" fill="#475569">Authoritative manager state, two-stage OR-Tools MILP squad solver, multi-transfer planner, lineup intelligence, and mini-league engine</text>
+  <line x1="32" y1="70" x2="1328" y2="70" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="28" y="86" width="1304" height="192" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="42" y="108" class="f-title" font-size="12.5" fill="#334155">Authoritative Manager &amp; Forecast State Layer</text>
+  <text x="42" y="124" class="f-body" font-size="11" fill="#64748B">Strictly separates Official Confirmed Squad snapshots from Local Editable Draft &amp; tracks exact selling prices</text>
+  <rect x="48" y="140" width="356" height="120" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <path d="M 48 148 Q 48 140 56 140 L 396 140 Q 404 140 404 148 L 404 144.5 L 48 144.5 Z" fill="#0F766E"/>
+  <rect x="60" y="152" width="54" height="16" rx="4" fill="#CCFBF1"/>
+  <text x="87.0" y="163.2" text-anchor="middle" class="f-mono" font-size="9" fill="#0F766E">STATE</text>
+  <text x="60" y="184" class="f-title" font-size="13" fill="#0F172A">UserSquadManager</text>
+  <text x="60" y="199.5" class="f-mono" font-size="9.8" fill="#475569">backend/user/user_squad.py</text>
+  <text x="60" y="215.0" class="f-body" font-size="11" fill="#475569">Official snapshots (gameweek_team_snapshots)</text>
+  <text x="60" y="229.5" class="f-body" font-size="11" fill="#475569">Editable draft (user_squads + user_picks)</text>
+  <text x="60" y="244.0" class="f-body" font-size="11" fill="#475569">P1 transfer reconciliation &amp; FT integrity</text>
+  <rect x="502" y="140" width="378" height="120" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <path d="M 502 148 Q 502 140 510 140 L 872 140 Q 880 140 880 148 L 880 144.5 L 502 144.5 Z" fill="#0F766E"/>
+  <rect x="514" y="152" width="58" height="16" rx="4" fill="#CCFBF1"/>
+  <text x="543.0" y="163.2" text-anchor="middle" class="f-mono" font-size="9" fill="#0F766E">CONTEXT</text>
+  <text x="514" y="184" class="f-title" font-size="13" fill="#0F172A">DecisionStateEngine</text>
+  <text x="514" y="199.5" class="f-mono" font-size="9.8" fill="#475569">backend/decision/decision_engine.py</text>
+  <text x="514" y="215.0" class="f-body" font-size="11" fill="#475569">Builds immutable DecisionState (use_draft toggle)</text>
+  <text x="514" y="229.5" class="f-body" font-size="11" fill="#475569">Derives exact FPL selling prices, bank, FT count</text>
+  <text x="514" y="244.0" class="f-body" font-size="11" fill="#475569">Tracks used vs available chips (WC, FH, BB, TC)</text>
+  <rect x="956" y="140" width="356" height="120" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="968" y="152" width="54" height="16" rx="4" fill="#E2E8F0"/>
+  <text x="995.0" y="163.2" text-anchor="middle" class="f-mono" font-size="9" fill="#334155">INPUTS</text>
+  <text x="968" y="184" class="f-title" font-size="13" fill="#0F172A">Forecast &amp; Appearance Store</text>
+  <text x="968" y="199.5" class="f-mono" font-size="9.8" fill="#334155">player_projections + player_fixture_predictions</text>
+  <text x="968" y="215.0" class="f-body" font-size="11" fill="#334155">Multi-GW xP and xMins horizon</text>
+  <text x="968" y="229.5" class="f-body" font-size="11" fill="#334155">Fixture-level p_start, p_60_plus, p_zero</text>
+  <text x="968" y="244.0" class="f-body" font-size="11" fill="#334155">Anchored strictly to target GW run</text>
+  <rect x="28" y="326" width="392" height="224" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="40" y="338" width="90" height="16" rx="4" fill="#DBEAFE"/>
+  <text x="84.8" y="349.2" text-anchor="middle" class="f-mono" font-size="9" fill="#1D4ED8">MILP 2-STAGE</text>
+  <text x="40" y="370" class="f-title" font-size="13" fill="#1E3A8A">SquadOptimizer (Two-Stage MILP)</text>
+  <text x="40" y="385.5" class="f-mono" font-size="9.8" fill="#1E40AF">backend/optimizer/squad_optimizer.py</text>
+  <text x="40" y="401.0" class="f-body" font-size="11" fill="#1E40AF">5 UI modes: Current GW, +3, Long-Term,</text>
+  <text x="40" y="415.5" class="f-body" font-size="11" fill="#1E40AF">Strong XI (2-stage lexicographic), Balanced</text>
+  <text x="40" y="430.0" class="f-body" font-size="11" fill="#1E40AF">Stage 1: Maximize XI + Captain (Z1*)</text>
+  <text x="40" y="444.5" class="f-body" font-size="11" fill="#1E40AF">Stage 2: Lock Z1*, maximize exact auto-sub</text>
+  <text x="40" y="459.0" class="f-body" font-size="11" fill="#1E40AF">bench utility (formation-constrained waterfall)</text>
+  <text x="40" y="473.5" class="f-body" font-size="11" fill="#1E40AF">Bench Boost mode: values all 15 + captain</text>
+  <text x="40" y="488.0" class="f-body" font-size="11" fill="#1E40AF">Hard rules: £100m, 2-5-5-3, &lt;=3/club, 8 XIs</text>
+  <rect x="464" y="326" width="392" height="224" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="476" y="338" width="77" height="16" rx="4" fill="#DBEAFE"/>
+  <text x="514.5" y="349.2" text-anchor="middle" class="f-mono" font-size="9" fill="#1D4ED8">JOINT 0..K</text>
+  <text x="476" y="370" class="f-title" font-size="13" fill="#1E3A8A">MultiTransferPlanner &amp; Roll Evaluator</text>
+  <text x="476" y="385.5" class="f-mono" font-size="9.8" fill="#1E40AF">multi_transfer_planner.py | roll_vs_transfer.py</text>
+  <text x="476" y="401.0" class="f-body" font-size="11" fill="#1E40AF">Jointly solves 0..K transfers in one MILP</text>
+  <text x="476" y="415.5" class="f-body" font-size="11" fill="#1E40AF">Pools exact selling prices + bank</text>
+  <text x="476" y="430.0" class="f-body" font-size="11" fill="#1E40AF">Models -4 hit costs (0 on WC / FH chips)</text>
+  <text x="476" y="444.5" class="f-body" font-size="11" fill="#1E40AF">Horizons: NEXT_GW / SHORT_TERM / MEDIUM_TERM</text>
+  <text x="476" y="459.0" class="f-body" font-size="11" fill="#1E40AF">Separates Gross xP, Hit Cost, Net xP &amp;</text>
+  <text x="476" y="473.5" class="f-body" font-size="11" fill="#1E40AF">FT Flexibility Value (diminishing bank weights)</text>
+  <text x="476" y="488.0" class="f-body" font-size="11" fill="#1E40AF">Read-only evaluation; zero DB mutation</text>
+  <rect x="960" y="344" width="372" height="186" rx="10" fill="#065F46" stroke="#047857" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="972" y="356" width="96" height="16" rx="4" fill="#047857"/>
+  <text x="1020.0" y="367.2" text-anchor="middle" class="f-mono" font-size="9" fill="#ECFDF5">SOLVER ENGINE</text>
+  <text x="972" y="388" class="f-title" font-size="13" fill="#FFFFFF">Google OR-Tools Linear Solver</text>
+  <text x="972" y="403.5" class="f-mono" font-size="9.8" fill="#D1FAE5">ortools.linear_solver (pywraplp CBC/SCIP)</text>
+  <text x="972" y="419.0" class="f-body" font-size="11" fill="#D1FAE5">Mixed-Integer Linear Programming engine</text>
+  <text x="972" y="433.5" class="f-body" font-size="11" fill="#D1FAE5">Deterministic time limits (15s default)</text>
+  <text x="972" y="448.0" class="f-body" font-size="11" fill="#D1FAE5">Managed by OptimizationProgressManager</text>
+  <text x="972" y="462.5" class="f-body" font-size="11" fill="#D1FAE5">for async job polling (/optimize/job)</text>
+  <text x="972" y="477.0" class="f-body" font-size="11" fill="#D1FAE5">Enforces exact integrality &amp; legality</text>
+  <rect x="28" y="608" width="628" height="168" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="40" y="620" width="64" height="16" rx="4" fill="#D1FAE5"/>
+  <text x="72.2" y="631.2" text-anchor="middle" class="f-mono" font-size="9" fill="#047857">EXACT EV</text>
+  <text x="40" y="652" class="f-title" font-size="13" fill="#064E3B">LineupIntelligenceEngine (Exact Enumeration)</text>
+  <text x="40" y="667.5" class="f-mono" font-size="9.8" fill="#065F46">backend/decision/lineup_intelligence.py</text>
+  <text x="40" y="683.0" class="f-body" font-size="11" fill="#065F46">Evaluates all 8 legal FPL formations on manager&#x27;s existing 15-player squad</text>
+  <text x="40" y="697.5" class="f-body" font-size="11" fill="#065F46">Ranks all 6 outfield bench permutations via exact formation-constrained auto-sub EV</text>
+  <text x="40" y="712.0" class="f-body" font-size="11" fill="#065F46">Bench GKP fixed at slot 12 (covers starting GKP p_zero only)</text>
+  <text x="40" y="726.5" class="f-body" font-size="11" fill="#065F46">Captain &amp; Vice-Captain floor/upside decomposition from real model probabilities</text>
+  <rect x="696" y="608" width="636" height="168" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="708" y="620" width="90" height="16" rx="4" fill="#EDE9FE"/>
+  <text x="752.8" y="631.2" text-anchor="middle" class="f-mono" font-size="9" fill="#6D28D9">LEAGUE INTEL</text>
+  <text x="708" y="652" class="f-title" font-size="13" fill="#3B0764">MiniLeagueStrategyEngine &amp; API Client</text>
+  <text x="708" y="667.5" class="f-mono" font-size="9.8" fill="#5B21B6">mini_league_strategy.py | mini_league_client.py</text>
+  <text x="708" y="683.0" class="f-body" font-size="11" fill="#5B21B6">Fetches classic league standings &amp; rival GW picks (live 120s vs settled 1800s TTL)</text>
+  <text x="708" y="697.5" class="f-body" font-size="11" fill="#5B21B6">Aligns rival picks GW with rival authoritative current_event (mismatch warning)</text>
+  <text x="708" y="712.0" class="f-body" font-size="11" fill="#5B21B6">Computes AUTO / DEFENSIVE / AGGRESSIVE posture from rank gap &amp; remaining GWs</text>
+  <text x="708" y="726.5" class="f-body" font-size="11" fill="#5B21B6">Identifies rival captaincy threats, effective ownership &amp; differential targets</text>
+  <path d="M 404 200 L 502 200" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="423.4" y="162.0" width="59" height="32" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="453" y="174.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Squad &amp;</text>
+  <text x="453" y="188.0" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">FT state</text>
+  <path d="M 1134 260 L 1134 298 L 224 298 L 224 326" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <rect x="270.9" y="287.0" width="118" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="330" y="299.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Horizon xP &amp; probs</text>
+  <path d="M 660 260 L 660 326" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="583.2" y="283.0" width="154" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="660" y="295.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Selling prices, bank, FT</text>
+  <path d="M 1035 260 L 1035 290 L 775 290 L 775 326" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <rect x="878.4" y="281.0" width="59" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="908" y="293.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Decay xP</text>
+  <path d="M 420 378 L 442 378 L 442 574 L 1146 574 L 1146 530" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="759.5" y="565.0" width="71" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="795" y="577.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Solve MILP</text>
+  <path d="M 856 437 L 960 437" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="890.5" y="396.0" width="71" height="32" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="926" y="408.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Solve 0..K</text>
+  <text x="926" y="422.0" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">MILP</text>
+  <path d="M 525 260 L 525 308 L 442 308 L 442 314 L 434 314 L 434 608" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <rect x="324.6" y="577.0" width="83" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="366" y="589.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">15-man squad</text>
+  <path d="M 868 260 L 868 308 L 878 308 L 878 608" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="889.6" y="577.0" width="89" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="934" y="589.5" text-anchor="middle" class="f-sub" font-size="10" fill="#1E293B">Entry &amp; squad</text>
+  <line x1="32" y1="796" x2="1328" y2="796" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="32" y="816" class="f-mono" font-size="10.5" fill="#475569">LEGEND:</text>
+  <rect x="98" y="806" width="16" height="12" rx="3" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="120" y="816" class="f-body" font-size="11" fill="#334155">State / Context</text>
+  <rect x="228" y="806" width="16" height="12" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="250" y="816" class="f-body" font-size="11" fill="#334155">OR-Tools MILP</text>
+  <rect x="345" y="806" width="16" height="12" rx="3" fill="#065F46" stroke="#047857" stroke-width="1.5"/>
+  <text x="367" y="816" class="f-body" font-size="11" fill="#334155">Solver Runtime</text>
+  <rect x="469" y="806" width="16" height="12" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="491" y="816" class="f-body" font-size="11" fill="#334155">Exact Tactical EV</text>
+  <rect x="612" y="806" width="16" height="12" rx="3" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="634" y="816" class="f-body" font-size="11" fill="#334155">League + TTL Cache</text>
+  <rect x="761" y="806" width="16" height="12" rx="3" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="783" y="816" class="f-body" font-size="11" fill="#334155">Database Store</text>
+</svg>

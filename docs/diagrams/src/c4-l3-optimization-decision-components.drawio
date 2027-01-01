@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="FPL Decision Engine Architecture Pack" version="24.7.0">
+  <diagram id="c4-l3-optimization-decision-components" name="C4 L3 - Optimisation &amp; Decision">
+    <mxGraphModel dx="1480" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="840" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_header" value="&lt;b&gt;C4 Level 3 — Optimisation &amp; Decision Components&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:11px;color:#475569'&gt;Authoritative manager state, two-stage OR-Tools MILP squad solver, multi-transfer planner, lineup intelligence, and mini-league engine&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="32" y="16" width="1296" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="state_group" value="&lt;b&gt;Authoritative Manager &amp; Forecast State Layer&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#64748B'&gt;Strictly separates Official Confirmed Squad snapshots from Local Editable Draft &amp; tracks exact selling prices&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="28" y="86" width="1304" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="user_squad" value="&lt;font style='font-size:9px;color:#0F766E'&gt;&lt;b&gt;[STATE]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;UserSquadManager&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#475569'&gt;&lt;code&gt;backend/user/user_squad.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Official snapshots (gameweek_team_snapshots)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Editable draft (user_squads + user_picks)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;P1 transfer reconciliation &amp; FT integrity&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="48" y="140" width="356" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_state" value="&lt;font style='font-size:9px;color:#0F766E'&gt;&lt;b&gt;[CONTEXT]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;DecisionStateEngine&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#475569'&gt;&lt;code&gt;backend/decision/decision_engine.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Builds immutable DecisionState (use_draft toggle)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Derives exact FPL selling prices, bank, FT count&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Tracks used vs available chips (WC, FH, BB, TC)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="502" y="140" width="378" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="proj_store" value="&lt;font style='font-size:9px;color:#475569'&gt;&lt;b&gt;[INPUTS]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Forecast &amp; Appearance Store&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;&lt;code&gt;player_projections + player_fixture_predictions&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;Multi-GW xP and xMins horizon&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;Fixture-level p_start, p_60_plus, p_zero&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;Anchored strictly to target GW run&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="956" y="140" width="356" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sq_opt" value="&lt;font style='font-size:9px;color:#2563EB'&gt;&lt;b&gt;[MILP 2-STAGE]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;SquadOptimizer (Two-Stage MILP)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#1E40AF'&gt;&lt;code&gt;backend/optimizer/squad_optimizer.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;5 UI modes: Current GW, +3, Long-Term,&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Strong XI (2-stage lexicographic), Balanced&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Stage 1: Maximize XI + Captain (Z1*)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Stage 2: Lock Z1*, maximize exact auto-sub&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;bench utility (formation-constrained waterfall)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Bench Boost mode: values all 15 + captain&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Hard rules: £100m, 2-5-5-3, &lt;=3/club, 8 XIs&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#1E3A8A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="28" y="326" width="392" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="mtp" value="&lt;font style='font-size:9px;color:#2563EB'&gt;&lt;b&gt;[JOINT 0..K]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;MultiTransferPlanner &amp; Roll Evaluator&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#1E40AF'&gt;&lt;code&gt;multi_transfer_planner.py | roll_vs_transfer.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Jointly solves 0..K transfers in one MILP&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Pools exact selling prices + bank&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Models -4 hit costs (0 on WC / FH chips)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Horizons: NEXT_GW / SHORT_TERM / MEDIUM_TERM&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Separates Gross xP, Hit Cost, Net xP &amp;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;FT Flexibility Value (diminishing bank weights)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Read-only evaluation; zero DB mutation&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#1E3A8A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="464" y="326" width="392" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="ortools" value="&lt;font style='font-size:9px;color:#047857'&gt;&lt;b&gt;[SOLVER ENGINE]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Google OR-Tools Linear Solver&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#D1FAE5'&gt;&lt;code&gt;ortools.linear_solver (pywraplp CBC/SCIP)&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Mixed-Integer Linear Programming engine&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Deterministic time limits (15s default)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Managed by OptimizationProgressManager&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;for async job polling (/optimize/job)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Enforces exact integrality &amp; legality&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#065F46;strokeColor=#047857;strokeWidth=1.8;fontColor=#FFFFFF;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="344" width="372" height="186" as="geometry" />
+        </mxCell>
+        <mxCell id="lineup" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[EXACT EV]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;LineupIntelligenceEngine (Exact Enumeration)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;backend/decision/lineup_intelligence.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Evaluates all 8 legal FPL formations on manager's existing 15-player squad&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Ranks all 6 outfield bench permutations via exact formation-constrained auto-sub EV&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Bench GKP fixed at slot 12 (covers starting GKP p_zero only)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Captain &amp; Vice-Captain floor/upside decomposition from real model probabilities&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="28" y="608" width="628" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="minileague" value="&lt;font style='font-size:9px;color:#7C3AED'&gt;&lt;b&gt;[LEAGUE INTEL]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;MiniLeagueStrategyEngine &amp; API Client&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#5B21B6'&gt;&lt;code&gt;mini_league_strategy.py | mini_league_client.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;Fetches classic league standings &amp; rival GW picks (live 120s vs settled 1800s TTL)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;Aligns rival picks GW with rival authoritative current_event (mismatch warning)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;Computes AUTO / DEFENSIVE / AGGRESSIVE posture from rank gap &amp; remaining GWs&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;Identifies rival captaincy threats, effective ownership &amp; differential targets&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.8;fontColor=#3B0764;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="696" y="608" width="636" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" value="Squad &amp;&lt;br/&gt;FT state" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="user_squad" target="dec_state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" value="Horizon xP &amp; probs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="proj_store" target="sq_opt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="298" />
+              <mxPoint x="224" y="298" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_3" value="Selling prices, bank, FT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="dec_state" target="mtp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" value="Decay xP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="proj_store" target="mtp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1035" y="290" />
+              <mxPoint x="775" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_5" value="Solve MILP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="sq_opt" target="ortools">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="442" y="378" />
+              <mxPoint x="442" y="574" />
+              <mxPoint x="1146" y="574" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_6" value="Solve 0..K&lt;br/&gt;MILP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="mtp" target="ortools">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7" value="15-man squad" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="dec_state" target="lineup">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="525" y="308" />
+              <mxPoint x="442" y="308" />
+              <mxPoint x="442" y="314" />
+              <mxPoint x="434" y="314" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_8" value="Entry &amp; squad" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="dec_state" target="minileague">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="868" y="308" />
+              <mxPoint x="878" y="308" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

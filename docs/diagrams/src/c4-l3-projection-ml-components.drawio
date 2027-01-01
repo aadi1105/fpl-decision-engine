@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="FPL Decision Engine Architecture Pack" version="24.7.0">
+  <diagram id="c4-l3-projection-ml-components" name="C4 L3 - Projection &amp; ML Components">
+    <mxGraphModel dx="1480" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="840" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_header" value="&lt;b&gt;C4 Level 3 — Projection &amp; ML Components&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:11px;color:#475569'&gt;End-to-end fixture projection pipeline distinguishing first-party included code from unbundled pretrained LightGBM weights&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="32" y="16" width="1356" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="code_bound" value="&lt;b&gt;Projection &amp; Statistical Pipeline (First-Party Included Code)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#64748B'&gt;backend/ingestion/, backend/projections/, backend/ml/ — reproducible out-of-the-box with deterministic fallback&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="24" y="84" width="1372" height="696" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest" value="&lt;font style='font-size:9px;color:#0F766E'&gt;&lt;b&gt;[INGEST]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;FPL Ingestion &amp; Actuals&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#475569'&gt;&lt;code&gt;fpl_api.py | actuals_ingestion.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Bootstrap players &amp; fixtures&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Finalized GW actuals only&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;(finished=True &amp; data_checked)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Writes player_fixture_actuals&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="54" y="138" width="252" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="ratings" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[TEAM EB]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Team Strength Calculator&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;projections/team_ratings.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;EB shrinkage on verified GF/GA&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Prior = 8 matches, baseline 1000&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Home +5% / Away -5% ratings&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Clamped to [600, 1600]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="54" y="322" width="252" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="rolling" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[FEATURES]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Chronological Features&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;projections/rolling_features.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Strict cutoff: kickoff_time &lt; t0&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Rolling L1/L3/L5/L10 mins, starts,&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;unused subs, xG/90, xA/90, bonus&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Zero future data leakage&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="54" y="510" width="252" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="min_weights" value="&lt;font style='font-size:9px;color:#D97706'&gt;&lt;b&gt;[NOT BUNDLED]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;4 LightGBM Minutes Weights&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#92400E'&gt;&lt;code&gt;models/minutes_*_v1.pkl&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;start | 60plus | zero | regression&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;NOT BUNDLED in public release&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;(training data rights unverified)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;Auto-discovered via FPL_MODELS_DIR&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.8;fontColor=#78350F;shadow=1;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="392" y="138" width="268" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="min_pred" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[W3-A CODE]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;MinutesPredictor Interface&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;ml/minutes_predictor.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;27 FEATURE_COLS (neutral price=5.0)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Observed-match shrinkage (W3-A)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Fallback: expected_minutes_baseline_v1&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Coherence: p_start + p_zero &lt;= 1.0&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="392" y="322" width="268" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="reconcile" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[PHYSICAL CAP]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Club-Fixture Reconciliation&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;ml/reconciled_minutes.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Uncertainty-weighted waterfill&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;GKP pool: &lt;= 90 mins, &lt;= 1.0 start&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Outfield: &lt;= 900 mins, &lt;= 10.0 starts&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Preserves nailed starters&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="392" y="520" width="268" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_att" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[EB STATS]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Empirical-Bayes Attack &amp; Bonus&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;projections/engine.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;eb_attacking_v2_single_fixture&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Position priors + 270m shrinkage&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;FPL assist conversion (1.20x–1.75x)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;EB bonus/90 (70%) + returns (30%)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="754" y="138" width="274" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="poisson_def" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[POISSON]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Analytical Team Poisson&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;projections/engine.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;analytical_team_poisson_v1 CS prob&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;lambda = avg_g * (opp_att / team_def)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Exact Poisson GC penalty (-1 / 2 GA)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;GK EB Poisson saves E[floor(S/3)]&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="754" y="322" width="274" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="defcon" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[2026/27 RULES]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;2026/27 DEFCON &amp; Cards&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;ml/defcon_predictor.py + engine.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;defcon_v1_poisson (+2 pts threshold)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;DEF: CBIT &gt;= 10 | MID/FWD: CBIRT &gt;= 12&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Single conditional minutes exposure&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Expected cards penalty per 90&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="754" y="514" width="274" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="agg" value="&lt;font style='font-size:9px;color:#047857'&gt;&lt;b&gt;[AGGREGATOR]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Expected-Points Aggregation&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#D1FAE5'&gt;&lt;code&gt;ProjectionEngine (Wave 2 Policy)&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Sums 9 fixture components:&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Appearance, Goals, Assists, CS,&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;DEFCON, Saves, Bonus, Cards, GC&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Audits expected_xp_calibrated_v2.json&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;(no unmapped archetype scaling)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Aggregates BGW / SGW / DGW&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#065F46;strokeColor=#047857;strokeWidth=1.8;fontColor=#FFFFFF;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1122" y="200" width="252" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="archive" value="&lt;font style='font-size:9px;color:#475569'&gt;&lt;b&gt;[IMMUTABLE DB]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Immutable Forecast Archive&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;&lt;code&gt;prediction_runs + player_fixture_*&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;Append-only fixture breakdown&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;SQLite BEFORE UPDATE/DELETE&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;triggers enforce immutability&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;Serving cache: player_projections&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1122" y="465" width="252" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" value="Checked fixtures" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="ingest" target="ratings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" value="Actuals log" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="ingest" target="rolling">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="36" y="210" />
+              <mxPoint x="36" y="582" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_3" value="Optional load" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="min_weights" target="min_pred">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" value="Ratings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="ratings" target="min_pred">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" value="L1–L10&lt;br/&gt;history" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="rolling" target="min_pred">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="349" y="565" />
+              <mxPoint x="349" y="424" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_6" value="Coherent probs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="min_pred" target="reconcile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7" value="xMins" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="reconcile" target="eb_att">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="696" y="560" />
+              <mxPoint x="696" y="208" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_8" value="p_60+,&lt;br/&gt;p_zero" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="reconcile" target="poisson_def">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="584" />
+              <mxPoint x="710" y="392" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_9" value="xMins,&lt;br/&gt;p_zero" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="reconcile" target="defcon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_10" value="Goals,&lt;br/&gt;Assists,&lt;br/&gt;Bonus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="eb_att" target="agg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1075" y="208" />
+              <mxPoint x="1075" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_11" value="CS, GC,&lt;br/&gt;Saves" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="poisson_def" target="agg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1068" y="392" />
+              <mxPoint x="1068" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_12" value="DEFCON,&lt;br/&gt;Cards" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="defcon" target="agg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1096" y="580" />
+              <mxPoint x="1096" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_13" value="Finalize snapshot" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="agg" target="archive">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

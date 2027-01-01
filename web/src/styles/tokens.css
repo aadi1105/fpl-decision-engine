@@ -1,0 +1,139 @@
+/*
+ * FPL Decision Engine — Design System Tokens ("Terrace Industrial" v3)
+ * Deep obsidian canvas (#090C0A), warm dark surfaces (#131715 / #1B231E),
+ * warm chalk ink (#F2EFE9), Turf Emerald (#29BF80) on deep emerald ink (#06150E),
+ * Burnished Gold (#DFA946) for Editable Draft & captaincy, and Signal Crimson (#E05263)
+ * strictly for live alerts and errors.
+ *
+ * Typography (100% self-hosted SIL OFL 1.1 WOFF2):
+ * - Space Grotesk: Application identity, scoreboard totals, formations, xP plates, player names, section headings & UI copy
+ * - Space Mono: Technical annotations, pitch position markers & tactical coordinates only
+ * - Fraunces Italic: Selective editorial accents (gameweek tags, verdicts, callouts)
+ */
+
+:root {
+  /* 1. Core Surfaces (Deep Obsidian & Warm Turf-Tinted Dark Planes) */
+  --bg-dark: #090c0a;
+  --bg-surface: #131715;
+  --bg-card: #131715;
+  --bg-card-hover: #1b231e;
+  --bg-elevated: #1b231e;
+  --bg-inset: #0e1310;
+  --bg-nameplate: #1b231e;
+
+  /* 2. Warm-Chalk Hairline Borders & Separators */
+  --bg-border: rgba(242, 239, 233, 0.1);
+  --bg-border-subtle: rgba(242, 239, 233, 0.065);
+  --bg-border-strong: rgba(242, 239, 233, 0.18);
+  --bg-border-bright: rgba(41, 191, 128, 0.42);
+
+  /* 3. Terrace Industrial Brand & Semantic Palette (Strict 2-Accent Discipline) */
+  --accent-turf: #29bf80;
+  --accent-turf-ink: #06150e;
+  --accent-turf-text: #3fd697;
+  --accent-turf-surface: #112a1f;
+  --accent-green: #29bf80;
+  --accent-emerald: #29bf80;
+  --accent-gold: #dfa946;
+  --accent-gold-soft: #ebc274;
+  --accent-gold-surface: rgba(223, 169, 70, 0.11);
+  --accent-cyan: #94a39c; /* Calm neutral mist for legacy references */
+  --accent-pink: #e05263;
+  --accent-purple: #8b5cf6;
+  --accent-warning: #dfa946;
+  --accent-danger: #e05263;
+  --accent-rose-muted: #c96b70; /* Low xP tier (<3.00) — distinct from signal crimson alerts */
+
+  /* 4. Position Palette (Strictly for Analytical Breakdown Charts & Tags) */
+  --pos-gkp: #dfa946;
+  --pos-def: #60a5fa;
+  --pos-mid: #29bf80;
+  --pos-fwd: #e05263;
+
+  /* 5. Typography System (Self-Hosted Space Grotesk + Space Mono + Fraunces Italic — SIL OFL 1.1) */
+  --text-primary: #f2efe9;
+  --text-secondary: #b3beb7;
+  --text-muted: #7e8b83;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-editorial: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --text-eyebrow: 0.68rem;
+  --text-kpi-hero: clamp(2.4rem, 2.9vw, 2.95rem);
+
+  /* 6. Control Heights, Spacing & Disciplined Radii */
+  --control-h-sm: 2rem;
+  --control-h-md: 2.25rem;
+  --control-h-lg: 2.5rem;
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --chamfer-size: 8px;
+  --chamfer-sm: 6px;
+
+  /* 7. Inlaid Floodlit Stadium Pitch Surface */
+  --pitch-base: #0a1f15;
+  --pitch-gradient: linear-gradient(180deg, #0f2b1d 0%, #0b2116 52%, #081810 100%);
+  --pitch-line: rgba(242, 239, 233, 0.14);
+  --pitch-stripe: rgba(242, 239, 233, 0.024);
+
+  /* 8. Adaptive Workspace & Fluid Player Card Proportions (1920px+ default) */
+  --workspace-max-width: 1720px;
+  --workspace-analytical-max-width: 1720px;
+  --workspace-gutter: 1.5rem;
+  --player-card-width: 146px;
+  --player-card-top-height: 78px;
+  --pitch-row-gap: 14px;
+  --explorer-card-min: 288px;
+  --leader-card-min: 210px;
+}
+
+/* Larger Laptop (1440px) */
+@media (max-width: 1536px) {
+  :root {
+    --player-card-width: 134px;
+    --player-card-top-height: 72px;
+    --pitch-row-gap: 12px;
+  }
+}
+
+/* Standard Laptop (1280px) */
+@media (max-width: 1340px) {
+  :root {
+    --player-card-width: 120px;
+    --player-card-top-height: 66px;
+    --pitch-row-gap: 10px;
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+  :root {
+    --workspace-gutter: 1.25rem;
+    --player-card-width: 120px;
+    --player-card-top-height: 68px;
+    --pitch-row-gap: 10px;
+  }
+}
+
+/* Compact Phone (390px - 639px): keeps 5-across formation on ONE authentic row */
+@media (max-width: 639px) {
+  :root {
+    --workspace-gutter: 0.75rem;
+    --player-card-width: 63px;
+    --player-card-top-height: 44px;
+    --pitch-row-gap: 4px;
+  }
+}
+
+@keyframes fpl-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.9);
+  }
+}

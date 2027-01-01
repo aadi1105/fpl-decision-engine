@@ -1,0 +1,58 @@
+MIT License
+
+Copyright (c) 2027 aadi1105
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+SCOPE NOTICE — THIRD-PARTY ASSETS, DATA & TRADEMARKS
+================================================================================
+
+The MIT License above applies solely to original first-party source code,
+configuration templates, SVG diagrams, procedural kit graphics, and
+documentation authored specifically for this repository.
+
+The following items are NOT covered by this MIT License and remain governed
+by their respective owners' terms and licences:
+
+1. Third-Party Software Dependencies:
+   Python and JavaScript/TypeScript packages listed in requirements.txt,
+   requirements-dev.txt, web/package.json, and web/package-lock.json retain
+   their own licences (see THIRD_PARTY_NOTICES.md).
+
+2. Bundled Web Fonts:
+   Self-hosted WOFF2 font files in web/src/assets/fonts/ (Space Grotesk,
+   Space Mono, and Fraunces) are third-party works licensed under the SIL Open
+   Font License, Version 1.1 (see web/src/assets/fonts/OFL-1.1.txt and
+   THIRD_PARTY_NOTICES.md).
+
+3. External Football & Fantasy Data:
+   Live and historical Fantasy Premier League (FPL) data retrieved at runtime
+   from the official public FPL API is neither owned nor sublicensed by this
+   project (see DATA_SOURCES.md).
+
+4. Pretrained Model Weights:
+   Pretrained LightGBM model binaries are intentionally NOT distributed in this
+   repository (see models/README.md and DATA_SOURCES.md).
+
+5. Trademarks & Non-Affiliation:
+   "Premier League", "Fantasy Premier League", "FPL", and all club and player
+   names are trademarks or property of their respective owners. This project is
+   an independent open-source software project and is not affiliated with,
+   endorsed by, or sponsored by the Premier League or Fantasy Premier League.

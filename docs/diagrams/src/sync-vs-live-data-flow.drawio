@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="FPL Decision Engine Architecture Pack" version="24.7.0">
+  <diagram id="sync-vs-live-data-flow" name="Sync vs Live Data Flow">
+    <mxGraphModel dx="1480" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="780" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_header" value="&lt;b&gt;Data Flow — Manual Sync Write Path vs Automatic Zero-Write Live Path&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:11px;color:#475569'&gt;Strict architectural separation between user-triggered SQLite persistence and automatic in-memory matchday polling (P1–P3)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="32" y="16" width="1356" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_a" value="&lt;b&gt;A. MANUAL WRITE PATH — Persists Season Metadata, Finalized Actuals &amp; Forecast Snapshots to SQLite&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#166534'&gt;Triggered exclusively by user clicking 'Sync FPL' (POST /api/v1/season/sync); serialized via _SEASON_SYNC_LOCK&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=1.5;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="24" y="86" width="1372" height="268" as="geometry" />
+        </mxCell>
+        <mxCell id="sync_btn" value="&lt;font style='font-size:9px;color:#0F2942'&gt;&lt;b&gt;[TRIGGER]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;User Clicks Sync FPL&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#CBD5E1'&gt;&lt;code&gt;POST /api/v1/season/sync&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#CBD5E1'&gt;Explicit manual trigger&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#CBD5E1'&gt;Never invoked by live poller&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#CBD5E1'&gt;Invalidates React Query&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#CBD5E1'&gt;caches on completion&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#1E3A5F;strokeColor=#0F2942;strokeWidth=1.8;fontColor=#FFFFFF;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="46" y="152" width="206" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="sync_mgr" value="&lt;font style='font-size:9px;color:#0F766E'&gt;&lt;b&gt;[INGESTION]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;SeasonStateManager&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#475569'&gt;&lt;code&gt;season_state.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Single-flight RLock&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Fetches /bootstrap-static/,&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;/fixtures/, /entry/{id}/...&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Updates SystemSyncState&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="316" y="152" width="224" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="actuals_proj" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[COMPUTE]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Actuals &amp; Projections&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;actuals_ingestion + engine.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Ingests ONLY finished &amp;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;data_checked GWs to actuals&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Recalculates team ratings&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Runs Wave 2/W3-A projections&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="604" y="152" width="240" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="squad_recon" value="&lt;font style='font-size:9px;color:#0F766E'&gt;&lt;b&gt;[RECONCILE]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Official Squad &amp; P1 Recon&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#475569'&gt;&lt;code&gt;user_squad.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Saves official GW snapshot&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Reconciles verified prior-GW&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;draft transfers &amp; FT count&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Never overwrites local draft&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="908" y="152" width="220" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite_w" value="&lt;font style='font-size:9px;color:#475569'&gt;&lt;b&gt;[WRITES DB]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;SQLite DB (WAL)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;&lt;code&gt;fpl_engine.db&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;players, fixtures, GWs&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;player_fixture_actuals&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;immutable prediction_runs&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;gameweek_team_snapshots&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1192" y="152" width="184" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="wall" value="&lt;b&gt;ARCHITECTURAL BOUNDARY: Live Matchday Polling Is Strictly Read-Only — ZERO SQLite Writes, ZERO Actuals Ingestion, ZERO Projection Regeneration&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontColor=#7F1D1D;shadow=1;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="24" y="370" width="1372" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_b" value="&lt;b&gt;B. AUTOMATIC ZERO-WRITE LIVE PATH — In-Memory Single-Flight Matchday Refresh &amp; Provisional Bonus/BPS Enrichment&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#1E40AF'&gt;Adaptive cadence: Active (50s TTL / 60s poll) -&gt; Provisional (150s) -&gt; Heartbeat (600s) -&gt; Sleep until KO-2m -&gt; Stop on ALL_FINISHED&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="24" y="428" width="1372" height="294" as="geometry" />
+        </mxCell>
+        <mxCell id="react_poll" value="&lt;font style='font-size:9px;color:#0F766E'&gt;&lt;b&gt;[POLLING UI]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;React My Team Polling&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#475569'&gt;&lt;code&gt;useMyTeamQueries.ts&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Polls GET /user-squad/gw/{gw}&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;&amp; GET /fpl/live/{gw}&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Follows recommended_poll_s&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Pauses when browser tab&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;is hidden&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="46" y="492" width="206" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="refresher" value="&lt;font style='font-size:9px;color:#7C3AED'&gt;&lt;b&gt;[IN-MEMORY]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;LiveMatchdayRefresher&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#5B21B6'&gt;&lt;code&gt;live_matchday_refresher.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;Per-GW single-flight lock&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;Coalesces concurrent GETs&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;Adaptive TTL from fixtures&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;HTTP 429 Retry-After backoff&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;Stale-cache fallback on error&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.8;fontColor=#3B0764;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="316" y="492" width="232" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="fpl_live" value="&lt;font style='font-size:9px;color:#334155'&gt;&lt;b&gt;[FPL API]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Official FPL Live Feeds&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#E2E8F0'&gt;&lt;code&gt;Read-Only HTTPS GET&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;Fetched together as 1 unit:&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;1) /event/{gw}/live/&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;2) /fixtures/?event={gw}&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;Never persisted to SQLite&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#475569;strokeColor=#334155;strokeWidth=1.8;fontColor=#FFFFFF;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="612" y="492" width="212" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="bps_enrich" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[P3 ENRICH]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;P3 Provisional Bonus / BPS&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;enrich_live_elements_...&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;5 fixture states incl. PROV&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;DGW-safe per-fixture BPS&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Official tie-breaking (3/2/1)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Never alters total_points&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;(zero double-counting)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="888" y="492" width="224" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="overlay_ui" value="&lt;font style='font-size:9px;color:#047857'&gt;&lt;b&gt;[ZERO WRITES]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Overlay &amp; React Display&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#D1FAE5'&gt;&lt;code&gt;FPLHistoryService -&gt; UI&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Reads DB picks (read-only)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Overlays live pts &amp; status&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Pending vs 0-pt vs Prov&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Updates score &amp; timestamp&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#065F46;strokeColor=#047857;strokeWidth=1.8;fontColor=#FFFFFF;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1176" y="492" width="200" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" value="Trigger" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="sync_btn" target="sync_mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" value="Ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="sync_mgr" target="actuals_proj">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" value="Archive" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="actuals_proj" target="squad_recon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" value="Commit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="squad_recon" target="sqlite_w">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" value="GET&lt;br/&gt;(due?)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="react_poll" target="refresher">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" value="1 fetch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="refresher" target="fpl_live">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7" value="Live +&lt;br/&gt;fixtures" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="fpl_live" target="bps_enrich">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_8" value="Cache" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="bps_enrich" target="overlay_ui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_9" value="JSON response + adaptive cadence" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="overlay_ui" target="react_poll">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1276" y="704" />
+              <mxPoint x="149" y="704" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

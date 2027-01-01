@@ -1,0 +1,862 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+
+@theme {
+  --color-fpl-dark: #090c0a;
+  --color-fpl-surface: #131715;
+  --color-fpl-elevated: #1b231e;
+  --color-fpl-inset: #0e1310;
+  --color-fpl-green: #29bf80;
+  --color-fpl-emerald: #29bf80;
+  --color-fpl-gold: #dfa946;
+  --color-fpl-cyan: #94a39c;
+  --color-fpl-pink: #e05263;
+  --color-fpl-purple: #8b5cf6;
+  --color-fpl-warning: #dfa946;
+  --color-fpl-danger: #e05263;
+  --color-pos-gkp: #dfa946;
+  --color-pos-def: #60a5fa;
+  --color-pos-mid: #29bf80;
+  --color-pos-fwd: #e05263;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-editorial: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.48;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(179, 190, 183, 0.24) transparent;
+  }
+}
+
+/* Hide raw scrollbar inside compact GW pill strip while preserving wheel/touch/keyboard scroll */
+.fpl-gw-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.fpl-gw-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Terrace Industrial Architectural Panel — Deep Warm Obsidian + Crisp Chalk Hairline */
+.fpl-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--bg-border);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(242, 239, 233, 0.03);
+}
+
+/*
+ * Tactical Chamfer Signature (Terrace Industrial)
+ * Reserved strictly for selected high-importance emblems, active GW stamps,
+ * captaincy tags, and primary verdict callouts — never applied universally.
+ */
+.fpl-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-size)) 0,
+    100% var(--chamfer-size),
+    100% 100%,
+    0 100%
+  );
+}
+
+.fpl-chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-sm)) 0,
+    100% var(--chamfer-sm),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Selective Editorial Italic Accent (Alternative A nuance — restrained, secondary only) */
+.fpl-editorial-italic {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+/* Display metric word spacing balance for paired numerals + units (e.g. "5.44 xP", "2 FT") */
+.fpl-display-metric {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  word-spacing: 0.12em;
+}
+
+/*
+ * Inlaid Floodlit Stadium Pitch Surface (Terrace Industrial)
+ * Mowed turf stripes, chalk touchlines & penalty boxes, subtle vertical half-space lanes,
+ * and burnished gold corner arcs.
+ */
+.fpl-pitch-surface {
+  background-color: var(--pitch-base);
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 44px,
+      var(--pitch-stripe) 44px,
+      var(--pitch-stripe) 88px
+    ),
+    var(--pitch-gradient);
+  border: 1px solid rgba(41, 191, 128, 0.18);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.48);
+  position: relative;
+  overflow: hidden;
+}
+
+.fpl-pitch-surface::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: var(--pitch-line);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.fpl-pitch-surface::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112px;
+  height: 112px;
+  border: 1px solid var(--pitch-line);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.fpl-pitch-markings {
+  pointer-events: none;
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(242, 239, 233, 0.11);
+  border-radius: 4px;
+}
+
+.fpl-pitch-box-top,
+.fpl-pitch-box-bottom {
+  position: absolute;
+  left: 50%;
+  width: 44%;
+  max-width: 300px;
+  height: 62px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(242, 239, 233, 0.1);
+}
+
+.fpl-pitch-box-top {
+  top: 0;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+}
+
+.fpl-pitch-box-bottom {
+  bottom: 0;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+
+.fpl-pitch-center-spot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(242, 239, 233, 0.28);
+  transform: translate(-50%, -50%);
+}
+
+/* Subtle tactical half-space guide lanes */
+.fpl-pitch-halfspace-left,
+.fpl-pitch-halfspace-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed rgba(242, 239, 233, 0.045);
+}
+
+.fpl-pitch-halfspace-left {
+  left: 28%;
+}
+
+.fpl-pitch-halfspace-right {
+  right: 28%;
+}
+
+/* Burnished Gold Corner Arcs — restrained football-native detail */
+.fpl-pitch-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid rgba(223, 169, 70, 0.42);
+}
+
+.fpl-pitch-corner.is-tl {
+  top: -1px;
+  left: -1px;
+  border-top: none;
+  border-left: none;
+  border-bottom-right-radius: 16px;
+}
+
+.fpl-pitch-corner.is-tr {
+  top: -1px;
+  right: -1px;
+  border-top: none;
+  border-right: none;
+  border-bottom-left-radius: 16px;
+}
+
+.fpl-pitch-corner.is-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: none;
+  border-left: none;
+  border-top-right-radius: 16px;
+}
+
+.fpl-pitch-corner.is-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: none;
+  border-right: none;
+  border-top-left-radius: 16px;
+}
+
+/* Integrated Pitch Row Position Marker (GK / DEF / MID / FWD) */
+.fpl-pitch-zone-tag {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(242, 239, 233, 0.34);
+  pointer-events: none;
+  user-select: none;
+}
+
+/*
+ * Terrace Industrial V3 Player Card (Alternative C split-row composition + Terrace Industrial identity)
+ * Prominent club shirt stage, sculpted dark nameplate (#1B231E), bold Space Grotesk surname,
+ * split fixture (left) + right-aligned Space Grotesk emerald xP value (no solid emerald footer),
+ * and subtle bottom horizontal xP strength bar calibrated uniformly across all 15 players.
+ */
+.player-card-pitch {
+  background-color: #131a16;
+  border: 1px solid rgba(242, 239, 233, 0.14);
+  border-radius: 7px;
+  padding: 0;
+  width: var(--player-card-width);
+  flex-shrink: 0;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.46);
+  color: inherit;
+  font: inherit;
+}
+
+.player-card-pitch:hover,
+.player-card-pitch:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent-turf);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(41, 191, 128, 0.28);
+  outline: none;
+}
+
+/* Burnished Gold Captaincy Framing */
+.player-card-pitch.is-captain {
+  border-color: rgba(223, 169, 70, 0.68);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.5),
+    inset 0 2px 0 rgba(223, 169, 70, 0.9);
+}
+
+.player-card-pitch.is-captain:hover,
+.player-card-pitch.is-captain:focus-visible {
+  border-color: var(--accent-gold);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(223, 169, 70, 0.42);
+}
+
+/* Substitutes stay cohesive while Starting XI commands greater visual prominence */
+.player-card-pitch.is-bench {
+  border-color: rgba(242, 239, 233, 0.1);
+  background-color: #101512;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.34);
+}
+
+.player-card-pitch.is-bench:hover,
+.player-card-pitch.is-bench:focus-visible {
+  border-color: var(--accent-turf);
+}
+
+.player-card-pitch.is-state-live {
+  border-color: rgba(41, 191, 128, 0.72);
+}
+
+.player-card-pitch.is-state-finished {
+  border-color: rgba(242, 239, 233, 0.13);
+}
+
+/* Subtle top-left position watermark on kit plate */
+.pitch-card-pos-watermark {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(242, 239, 233, 0.36);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Captain = Chamfered Burnished Gold | Vice-Captain = Crisp Warm Chalk */
+.badge-cap,
+.badge-vc {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 21px;
+  height: 21px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.badge-cap {
+  background: var(--accent-gold);
+  color: #090c0a;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.badge-vc {
+  background: #eae6dc;
+  color: #090c0a;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(9, 12, 10, 0.75);
+}
+
+.pitch-card-top {
+  width: 100%;
+  height: var(--player-card-top-height);
+  padding: 6px 8px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(41, 191, 128, 0.09), transparent 72%),
+    linear-gradient(180deg, #17211c 0%, #101613 100%);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.player-card-pitch.is-captain .pitch-card-top {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(223, 169, 70, 0.12), transparent 72%),
+    linear-gradient(180deg, #1c241b 0%, #111714 100%);
+}
+
+.player-card-pitch.is-bench .pitch-card-top {
+  background: linear-gradient(180deg, #141b17 0%, #0e1310 100%);
+}
+
+.pitch-kit-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.52));
+}
+
+.player-card-pitch.is-bench .pitch-kit-img {
+  filter: saturate(0.92) brightness(0.95) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.44));
+}
+
+.player-card-pitch.is-state-finished .pitch-card-top {
+  background: #131815;
+}
+
+.player-card-pitch.is-state-finished .pitch-kit-img {
+  filter: saturate(0.84) brightness(0.92) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.36));
+}
+
+/* Sculpted Dark Nameplate Body (#1B231E) — Name + Split Fixture/xP Row + Bottom Strength Bar */
+.pitch-card-body {
+  width: 100%;
+  background-color: #1b231e;
+  border-top: 1px solid rgba(242, 239, 233, 0.1);
+  padding: 6px 8px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+.player-card-pitch.is-bench .pitch-card-body {
+  background-color: #151c18;
+  border-top-color: rgba(242, 239, 233, 0.07);
+}
+
+.player-card-pitch.is-state-finished .pitch-card-body {
+  background-color: #181e1b;
+}
+
+.pitch-card-name-band {
+  width: 100%;
+  color: #f2efe9;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.94rem;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.012em;
+}
+
+.player-card-pitch.is-bench .pitch-card-name-band {
+  color: #dce2de;
+}
+
+.player-card-pitch.is-state-finished .pitch-card-name-band {
+  color: #e2dfd8;
+}
+
+/* Split Row: Fixture Left, Numerical xP Aligned Right (Alternative C Composition) */
+.pitch-card-data-row {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 20px;
+}
+
+.player-card-pitch.has-double-fixture .pitch-card-data-row {
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pitch-card-fixture-line {
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #aebcb4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  letter-spacing: 0.015em;
+}
+
+.pitch-card-fixture-line.fixture-home {
+  color: #d3dfd8;
+}
+
+.pitch-card-fixture-line.fixture-away {
+  color: #a4b3aa;
+}
+
+.player-card-pitch.is-bench .pitch-card-fixture-line {
+  color: #93a299;
+}
+
+.pitch-card-fixture-line.fixture-double {
+  white-space: normal;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 1px;
+  column-gap: 3px;
+  font-size: 0.66rem;
+  line-height: 1.12;
+}
+
+.pitch-card-fixture-line.fixture-blank {
+  color: var(--accent-gold-soft);
+  letter-spacing: 0.04em;
+}
+
+.pitch-card-fixture-line.fixture-tbd {
+  color: #829088;
+}
+
+.player-card-pitch.is-state-finished .pitch-card-fixture-line {
+  color: #8b9991;
+}
+
+.pitch-fx-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pitch-fx-item.is-upcoming {
+  color: #d3dfd8;
+}
+
+.pitch-fx-item.is-upcoming.is-away {
+  color: #a4b3aa;
+}
+
+.pitch-fx-item.is-live {
+  color: #3fd697;
+  font-weight: 800;
+}
+
+.pitch-fx-item.is-provisional,
+.pitch-card-fixture-line.is-provisional {
+  color: #ebc274;
+}
+
+.pitch-fx-item.is-postponed,
+.pitch-card-fixture-line.is-postponed {
+  color: #9aa79f;
+}
+
+.pitch-fx-item.is-finished {
+  color: #829088;
+}
+
+.pitch-fx-prov-tag,
+.pitch-fx-ppd-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.pitch-fx-prov-tag {
+  color: #ebc274;
+  background: rgba(223, 169, 70, 0.16);
+  border: 1px solid rgba(223, 169, 70, 0.36);
+}
+
+.pitch-fx-ppd-tag {
+  color: #a4b3aa;
+  background: rgba(164, 179, 170, 0.14);
+  border: 1px solid rgba(164, 179, 170, 0.28);
+}
+
+.pitch-fx-sep {
+  color: #55655c;
+  font-weight: 700;
+}
+
+.pitch-fx-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.pitch-fx-dot.is-live {
+  background: #e05263;
+  animation: fpl-live-pulse 1.6s infinite;
+}
+
+/* Right-Aligned Numerical Expected Points / Score (No Solid Emerald Footer Block) */
+.pitch-card-points-band {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  background-color: transparent;
+  color: #3fd697;
+}
+
+.player-card-pitch.is-bench .pitch-card-points-band[data-points-mode='projected'] {
+  color: #2eb87e;
+}
+
+.player-card-pitch.is-state-live .pitch-card-points-band {
+  color: #3fd697;
+}
+
+.player-card-pitch.is-state-finished .pitch-card-points-band {
+  color: #f2efe9;
+}
+
+.pitch-card-points-band.is-muted-na {
+  color: #8e9c94;
+}
+
+.pitch-pts-primary {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  word-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.player-card-pitch.is-state-live .pitch-pts-primary {
+  font-size: 0.86rem;
+}
+
+.player-card-pitch.is-state-finished .pitch-pts-primary {
+  font-weight: 700;
+}
+
+.pitch-pts-secondary {
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #a4b3aa;
+  white-space: nowrap;
+}
+
+.pitch-bonus-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.pitch-bonus-chip.is-provisional {
+  color: #ebc274;
+  background: rgba(223, 169, 70, 0.16);
+  border: 1px solid rgba(223, 169, 70, 0.38);
+}
+
+.pitch-bonus-chip.is-estimate {
+  color: #e6cf9b;
+  background: rgba(223, 169, 70, 0.1);
+  border: 1px dashed rgba(223, 169, 70, 0.42);
+}
+
+.pitch-bonus-chip.is-confirmed {
+  color: #3fd697;
+  background: rgba(41, 191, 128, 0.15);
+  border: 1px solid rgba(41, 191, 128, 0.32);
+}
+
+.pitch-bonus-chip.is-dnp {
+  color: #9aa79f;
+  background: rgba(154, 167, 159, 0.12);
+  border: 1px solid rgba(154, 167, 159, 0.25);
+}
+
+/* Subtle Horizontal xP Strength Indicator Bar Along Bottom of Card */
+.pitch-xp-bar-track {
+  width: 100%;
+  height: 3.5px;
+  margin-top: 1px;
+  background-color: #0e1511;
+  border-radius: 2px;
+  overflow: hidden;
+  display: block;
+}
+
+.pitch-xp-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background-color: var(--accent-turf);
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* Semantic xP strength-bar colour tiers (bar fill only; numerical xP & card body unchanged) */
+.pitch-xp-bar-fill.is-tier-high {
+  background-color: var(--accent-turf);
+}
+
+.pitch-xp-bar-fill.is-tier-medium {
+  background-color: var(--accent-gold);
+}
+
+.pitch-xp-bar-fill.is-tier-low {
+  background-color: var(--accent-rose-muted);
+}
+
+.player-card-pitch.is-bench .pitch-xp-bar-track {
+  background-color: #0c120f;
+}
+
+/* Calmer substitute bar while keeping all three semantic tiers clearly distinguishable */
+.player-card-pitch.is-bench .pitch-xp-bar-fill {
+  opacity: 0.78;
+}
+
+/* Standard Laptop tuning (1280px) */
+@media (max-width: 1340px) {
+  .pitch-card-body {
+    padding: 5px 6px 6px;
+    gap: 3px;
+  }
+
+  .pitch-card-name-band {
+    font-size: 0.87rem;
+  }
+
+  .pitch-card-fixture-line {
+    font-size: 0.69rem;
+  }
+
+  .pitch-pts-primary {
+    font-size: 0.8rem;
+  }
+}
+
+/* Compact Phone Card Typography & Pitch Markings (390px) — keeps 5 MIDs on 1 row */
+@media (max-width: 639px) {
+  .fpl-pitch-surface::after {
+    width: 78px;
+    height: 78px;
+  }
+
+  .fpl-pitch-box-top,
+  .fpl-pitch-box-bottom {
+    height: 40px;
+  }
+
+  .fpl-pitch-corner {
+    width: 11px;
+    height: 11px;
+  }
+
+  .fpl-pitch-zone-tag,
+  .pitch-card-pos-watermark {
+    display: none;
+  }
+
+  .player-card-pitch {
+    border-radius: 5px;
+  }
+
+  .badge-cap,
+  .badge-vc {
+    top: 2px;
+    right: 2px;
+    width: 15px;
+    height: 15px;
+    font-size: 0.54rem;
+  }
+
+  .pitch-card-top {
+    padding: 3px 4px 2px;
+  }
+
+  .pitch-card-body {
+    padding: 3.5px 3.5px 4.5px;
+    gap: 2px;
+  }
+
+  .pitch-card-name-band {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .pitch-card-data-row {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5px;
+    min-height: 0;
+  }
+
+  .pitch-card-fixture-line {
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    justify-content: center;
+  }
+
+  .pitch-card-points-band {
+    justify-content: center;
+  }
+
+  .pitch-pts-primary {
+    font-size: 0.7rem;
+    letter-spacing: 0;
+    word-spacing: 0.06em;
+  }
+
+  .pitch-pts-secondary {
+    display: none;
+  }
+
+  .pitch-xp-bar-track {
+    height: 3px;
+    margin-top: 1.5px;
+  }
+}

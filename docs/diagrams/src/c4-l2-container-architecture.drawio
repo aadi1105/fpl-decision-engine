@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="FPL Decision Engine Architecture Pack" version="24.7.0">
+  <diagram id="c4-l2-container-architecture" name="C4 L2 - Container Architecture">
+    <mxGraphModel dx="1480" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="850" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_header" value="&lt;b&gt;C4 Level 2 — Container Architecture&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:11px;color:#475569'&gt;Single-host runtime containers, storage layers, in-memory live caches, and verified protocols&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="32" y="16" width="1316" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_bound" value="&lt;b&gt;FPL Decision Engine — Runtime Host (Local Python / Docker Container)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#64748B'&gt;Single-process ASGI backend serving static React bundle + REST API&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#334155;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="268" y="86" width="800" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="mgr" value="&lt;font style='font-size:9px;color:#0F2942'&gt;&lt;b&gt;[USER]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;FPL Manager&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#CBD5E1'&gt;&lt;code&gt;Browser Client&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#CBD5E1'&gt;Uses 5 workspaces&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#CBD5E1'&gt;Triggers manual sync&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#CBD5E1'&gt;Edits local draft&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#1E3A5F;strokeColor=#0F2942;strokeWidth=1.8;fontColor=#FFFFFF;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="24" y="150" width="176" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="spa" value="&lt;font style='font-size:9px;color:#0F766E'&gt;&lt;b&gt;[FRONTEND]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;React 19 + TypeScript SPA&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#475569'&gt;&lt;code&gt;web/dist (Vite + Tailwind v4)&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;TanStack Query + Zod schemas&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Adaptive live polling (tab-aware)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Self-hosted SIL OFL fonts &amp; SVGs&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="292" y="142" width="250" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="&lt;font style='font-size:9px;color:#0F766E'&gt;&lt;b&gt;[API HOST]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;FastAPI / Uvicorn Host&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#475569'&gt;&lt;code&gt;backend/main.py (ASGI)&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;46 OpenAPI JSON endpoints + 3 SPA routes&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Manual sync trigger &amp; read-only GETs&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;CORS + Swagger /docs + /openapi.json&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="660" y="142" width="384" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="proj" value="&lt;font style='font-size:9px;color:#059669'&gt;&lt;b&gt;[PROJECTIONS]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Projection &amp; ML Engine&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#065F46'&gt;&lt;code&gt;backend/projections + ml&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;W3-A minutes + baseline fallback&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Empirical-Bayes attacking/bonus&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#065F46'&gt;Analytical Poisson CS/GC/DEFCON&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="292" y="344" width="232" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="opt" value="&lt;font style='font-size:9px;color:#2563EB'&gt;&lt;b&gt;[OR-TOOLS]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Optimisation &amp; Decisions&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#1E40AF'&gt;&lt;code&gt;backend/optimizer + decision&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;OR-Tools MILP (Squad + Transfers)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Lineup &amp; auto-sub intelligence&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#1E40AF'&gt;Mini-league strategy engine&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#1E3A8A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="552" y="344" width="232" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" value="&lt;font style='font-size:9px;color:#7C3AED'&gt;&lt;b&gt;[IN-MEMORY]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;In-Memory Live Caches&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#5B21B6'&gt;&lt;code&gt;Zero DB Writes&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;LiveMatchdayRefresher (P2/P3)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;Single-flight + adaptive TTL&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#5B21B6'&gt;MiniLeagueAPIClient TTL cache&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.8;fontColor=#3B0764;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="812" y="344" width="232" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="orm" value="&lt;font style='font-size:9px;color:#0F766E'&gt;&lt;b&gt;[ORM]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;SQLAlchemy 2.x Persistence&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#475569'&gt;&lt;code&gt;backend/models.py + database.py&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;12 relational tables, WAL mode, busy_timeout=30s&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Immutability triggers on finalized forecast archive&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="292" y="550" width="354" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;font style='font-size:9px;color:#475569'&gt;&lt;b&gt;[DATABASE]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;SQLite (WAL) / Optional PostgreSQL&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#334155'&gt;&lt;code&gt;fpl_engine.db | demo_data/*.db&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;Official snapshots, editable draft, actuals &amp; archive&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#334155'&gt;Isolated demo DB when FPL_DEMO_MODE=true&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="292" y="678" width="354" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="models_dir" value="&lt;font style='font-size:9px;color:#D97706'&gt;&lt;b&gt;[OPTIONAL / NOT BUNDLED]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Optional Model Assets Directory&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#92400E'&gt;&lt;code&gt;models/ (FPL_MODELS_DIR)&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;4 LightGBM minutes .pkl interfaces&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;Pretrained weights NOT bundled&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;Automatic expected_minutes_baseline_v1&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;fallback when .pkl files are absent&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.8;fontColor=#78350F;shadow=1;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="704" y="560" width="340" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="fpl_ext" value="&lt;font style='font-size:9px;color:#334155'&gt;&lt;b&gt;[EXTERNAL API]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Official Public FPL API&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#E2E8F0'&gt;&lt;code&gt;HTTPS GET (Read-Only)&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;/bootstrap-static/&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;/fixtures/?event={gw}&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;/event/{gw}/live/&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;/entry/{id}/...&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;/leagues-classic/{id}/...&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#475569;strokeColor=#334155;strokeWidth=1.8;fontColor=#FFFFFF;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1138" y="210" width="218" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" value="HTTP /&lt;br/&gt;HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="mgr" target="spa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" value="REST JSON&lt;br/&gt;(/api/v1/*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="spa" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" value="Run / read projections" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="api" target="proj">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="728" y="314" />
+              <mxPoint x="408" y="314" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_4" value="Solve &amp; evaluate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="api" target="opt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="776" y="326" />
+              <mxPoint x="668" y="326" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_5" value="Live GW &amp; rival feeds" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="api" target="cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" value="Persist runs &amp; xP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="proj" target="orm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7" value="Read xP &amp; squad" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="opt" target="orm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_8" value="SQL (WAL)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="orm" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_9" value="Optional .pkl load" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="models_dir" target="proj">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="676" y="626" />
+              <mxPoint x="676" y="514" />
+              <mxPoint x="488" y="514" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_10" value="Manual&lt;br/&gt;Sync GET" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="api" target="fpl_ext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_11" value="Live &amp;&lt;br/&gt;Rival GET" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="cache" target="fpl_ext">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1096" y="385" />
+              <mxPoint x="1096" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

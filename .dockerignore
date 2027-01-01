@@ -1,0 +1,61 @@
+# Version control & CI
+.git/
+.gitignore
+.github/
+
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets & environment files
+.env
+.env.*
+
+# Local SQLite databases, WAL/SHM files & journals
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+
+# Backups, offline datasets & scratch
+backups/
+scratch/
+data/
+demo_data/
+evaluation_outputs/
+shadow_archives/
+
+# Frontend build outputs & local Node dependencies (rebuilt cleanly in Docker Node stage)
+node_modules/
+web/node_modules/
+web/dist/
+web/playwright-report/
+web/test-results/
+
+# Test suite (keep tests/fixtures/ for synthetic demo mode), documentation, and dev-only files
+tests/*
+!tests/fixtures/
+conftest.py
+docs/
+requirements-dev.txt
+README.md
+
+# Editor & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

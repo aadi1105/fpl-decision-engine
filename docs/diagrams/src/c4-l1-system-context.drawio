@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="FPL Decision Engine Architecture Pack" version="24.7.0">
+  <diagram id="c4-l1-system-context" name="C4 L1 - System Context">
+    <mxGraphModel dx="1480" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="640" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_header" value="&lt;b&gt;C4 Level 1 — System Context&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:11px;color:#475569'&gt;FPL Decision Engine boundaries, actors, official public FPL API integration, and optional offline training workflow&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="32" y="16" width="1256" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="&lt;font style='font-size:9px;color:#0F2942'&gt;&lt;b&gt;[ACTOR]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;FPL Manager / User&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#CBD5E1'&gt;&lt;code&gt;Person&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#CBD5E1'&gt;Plans transfers, lineups, chips,&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#CBD5E1'&gt;and tracks live GW scores&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#CBD5E1'&gt;in real or synthetic demo mode&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#1E3A5F;strokeColor=#0F2942;strokeWidth=1.8;fontColor=#FFFFFF;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="44" y="125" width="240" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" value="&lt;font style='font-size:9px;color:#0F766E'&gt;&lt;b&gt;[CLIENT]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Web Browser&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#475569'&gt;&lt;code&gt;Modern Desktop / Mobile&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Renders React 19 SPA&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Polls live matchday state&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#475569'&gt;Pauses polling on hidden tab&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.8;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="44" y="345" width="240" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="engine" value="&lt;font style='font-size:9px;color:#047857'&gt;&lt;b&gt;[CORE SYSTEM]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;FPL Decision Engine&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#D1FAE5'&gt;&lt;code&gt;Software System (Local / Docker)&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Five analytical workspaces:&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;• My Team (Official vs Editable Draft)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;• Squad Optimizer (OR-Tools MILP)&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;• Player Explorer &amp; Projections&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;• Model &amp; Calibration Audit&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;• Mini-League Strategy&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Includes isolated synthetic demo mode&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#D1FAE5'&gt;Zero FPL credentials; read-only API access&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#065F46;strokeColor=#047857;strokeWidth=1.8;fontColor=#FFFFFF;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="155" width="360" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="fpl_api" value="&lt;font style='font-size:9px;color:#334155'&gt;&lt;b&gt;[EXTERNAL API]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Official Public FPL API&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#E2E8F0'&gt;&lt;code&gt;External System (HTTPS GET)&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;fantasy.premierleague.com/api&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;Bootstrap, fixtures, live events,&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;entry picks, history, transfers,&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#E2E8F0'&gt;and classic league standings&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#475569;strokeColor=#334155;strokeWidth=1.8;fontColor=#FFFFFF;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="125" width="286" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="offline_data" value="&lt;font style='font-size:9px;color:#D97706'&gt;&lt;b&gt;[NOT BUNDLED]&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;b&gt;Historical Data &amp; Training&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:10px;color:#92400E'&gt;&lt;code&gt;Optional Offline Workflow&lt;/code&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;Multi-season historical CSVs&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;Trains optional 4 LightGBM&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;minutes .pkl models locally&lt;/font&gt;&lt;br/&gt;&lt;font style='font-size:10.5px;color:#92400E'&gt;Not bundled in public release&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.8;fontColor=#78350F;shadow=1;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="990" y="345" width="286" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" value="Interacts via UI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="user" target="browser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" value="HTTP / JSON&lt;br/&gt;(REST + SPA)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="browser" target="engine">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="362" y="412" />
+              <mxPoint x="362" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_3" value="Read-only HTTPS GET&lt;br/&gt;(Sync &amp; Live)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="engine" target="fpl_api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" value="Optional local&lt;br/&gt;models/*.pkl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.8;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="offline_data" target="engine">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="895" y="415" />
+              <mxPoint x="895" y="365" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

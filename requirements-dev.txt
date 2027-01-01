@@ -1,0 +1,13 @@
+# FPL 2026/27 Decision Engine — Development, Test & ML Training Dependencies
+# Install with: pip install -r requirements-dev.txt
+
+-r requirements.txt
+
+# Test Suite & ASGI Test Client
+pytest>=8.0.0,<10.0.0
+httpx>=0.27.0,<1.0.0
+
+# Offline ML Training & Evaluation Pipeline
+# Required by backend/ml/minutes_model.py, tests/test_phase2b_models.py, and scripts/audit_phase2c.py
+# (Not required for normal application runtime or saved-model inference)
+xgboost>=3.0.0,<4.0.0
